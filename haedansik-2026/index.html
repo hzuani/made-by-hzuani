@@ -1,0 +1,380 @@
+<!-- 1학년부 해단식 초대장 · made by hzuani (github.com/hzuani) -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>해단식 초대장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hi+Melody&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 봉투가 닫혀 있다가 스티커를 누르면 떼어지고, 뚜껑이 열리며 초대장이 올라온다. 그 아래로 안내 내용이 이어진다.
+   색: 전나무 숲 초록 바탕 / 붉은 봉투 / 크림색 종이 / 금색 스티커. 한 가지 분위기로 고정한 디자인이라 어두운 바탕만 쓴다. */
+:root{
+  --forest:#0c2a1b; --forest2:#143d28; --red:#c4202a; --red-d:#9c1620; --red-l:#d93a42;
+  --cream:#f6ecd2; --paper:#fbf4e1; --ink:#1d3a2a; --mute:#5c6a5f; --gold:#c8962e; --line:#1d3a2a26;
+  --serif:"Hi Melody","Noto Sans KR","Malgun Gothic",sans-serif; --sans:"Noto Sans KR","Malgun Gothic",sans-serif; --script:"Great Vibes","Noto Serif KR",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--forest);color:var(--paper);font-family:var(--sans);line-height:1.6}
+body:not(.opened){overflow:hidden;height:100svh}
+
+/* ---------- 첫 화면: 봉투 ---------- */
+.stage{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;overflow:hidden;
+  padding:max(1.5rem,env(safe-area-inset-top)) 1rem max(1.5rem,env(safe-area-inset-bottom))}
+/* 배경은 화면에 고정해 두어서, 첫 화면부터 맨 아래까지 끊기지 않고 이어진다. */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    repeating-linear-gradient(115deg,#ffffff07 0 2px,transparent 2px 11px),
+    repeating-linear-gradient(65deg,#00000022 0 3px,transparent 3px 14px),
+    radial-gradient(ellipse at 50% 38%,#1f5238 0%,#0e301f 62%,#06160d 100%)}
+.lights{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.lights i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffb35c;box-shadow:0 0 8px 2px #ff8a3d99;opacity:.25;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
+.top,.bottom{position:relative;text-align:center;z-index:1}
+.top .script{font-family:var(--script);font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.1;color:var(--paper)}
+.bottom{min-height:3.2rem}
+.hint{font-family:var(--serif);font-size:1rem;color:#fbf4e1cc;letter-spacing:.04em;transition:opacity .4s}
+.opened .hint,.rise ~ .hint{opacity:0}
+.more{position:absolute;left:0;right:0;opacity:0;pointer-events:none;transition:opacity .6s .2s;text-align:center}
+.opened .more{opacity:1;pointer-events:auto}
+.more a{display:inline-block;color:var(--paper);text-decoration:none;font-family:var(--serif);border-bottom:1px solid #fbf4e188;padding:.5rem .25rem;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+.env{--w:min(84vw,380px);--h:calc(var(--w)*.68);position:relative;width:var(--w);height:var(--h);perspective:1100px;z-index:1;
+  filter:drop-shadow(0 18px 22px #0009);margin-top:calc(var(--h)*.35);transition:margin .9s ease}
+.env .back{position:absolute;inset:0;background:var(--red-d);border-radius:6px}
+.env .letter{position:absolute;left:5%;right:5%;top:4%;height:calc(var(--h)*.92);z-index:2;background:var(--paper);color:var(--ink);border-radius:4px;
+  padding:clamp(.7rem,3vw,1rem) 1rem 0;text-align:center;font-family:var(--serif);box-shadow:0 2px 0 #0002;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+.letter .kick{font-size:.85rem;letter-spacing:.3em;color:var(--red-d)}
+.letter h1{margin:.2rem 0 .3rem;font-size:clamp(1.6rem,7.2vw,2.1rem);line-height:1.15;color:var(--forest2);font-weight:700;text-wrap:balance}
+.letter h1 small{display:block;font-size:.66em;margin-top:.2rem;color:var(--red-d)}
+.letter,.letter *,h2,.card h3,footer .fd,.hint,.more a{font-weight:400}
+.letter .rule{width:3rem;height:1px;background:var(--gold);margin:.5rem auto}
+.letter p{margin:.1rem 0;font-size:clamp(.92rem,3.9vw,1.08rem)}
+.letter .when{font-weight:600}
+.letter .tag{margin-top:.3rem;font-size:1rem;color:var(--mute)}
+.pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pocket i{position:absolute;inset:0}
+.pocket .l{background:var(--red-d);clip-path:polygon(0 0,50% 52%,0 100%);border-radius:6px 0 0 6px}
+.pocket .r{background:var(--red-d);clip-path:polygon(100% 0,50% 52%,100% 100%);border-radius:0 6px 6px 0}
+.pocket .b{background:var(--red);clip-path:polygon(0 100%,50% 52%,100% 100%)}
+.flap{position:absolute;left:0;top:0;width:100%;height:56%;z-index:4;transform-origin:top center;transform-style:preserve-3d;
+  clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,var(--red-l),var(--red));
+  transition:transform .8s cubic-bezier(.5,.1,.3,1),z-index 0s .4s}
+/* 스티커: 오른쪽 위 모서리부터 말려 올라가며 떨어진다. 잡고 끌어도 되고, 눌러도 된다.
+   원리: 아래 .base(붙어 있는 부분)는 오른쪽을 t만큼 잘라 내고, .back(떨어진 부분의 뒷면)은 접는 선을 기준으로 뒤집어 그 위에 얹는다. */
+.seal{--S:80px;position:absolute;left:50%;top:calc(var(--h)*.56 - 40px);width:var(--S);height:var(--S);margin-left:-40px;z-index:6;border:0;padding:0;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.seal:active{cursor:grabbing}
+.seal:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:50%}
+.seal::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #f6dc92;opacity:0;animation:ping 2.2s ease-out infinite;pointer-events:none}
+@keyframes ping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.seal.used::before{display:none}
+.frame{position:absolute;inset:0;display:block;transform:rotate(-30deg)}
+/* 밀랍을 녹여 눌러 찍은 도장 스티커: 글자 없이, 가장자리가 살짝 울퉁불퉁하고 안쪽에 눌린 둥근 테두리와 별무늬가 있다. */
+.base,.pback{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.base,.disc{border-radius:54% 46% 52% 48% / 48% 54% 46% 52%}
+.base{background:radial-gradient(circle at 34% 28%,#f8e3a0,#d2a03a 50%,#8f6317 100%);
+  box-shadow:inset 0 2px 3px #fff6,inset 0 -3px 5px #5a3d0877}
+.base::before{content:"";position:absolute;inset:15%;border-radius:50%;
+  background:radial-gradient(circle at 60% 70%,#f2d27e,#c18f2c 70%);
+  box-shadow:inset 0 3px 5px #5a3d08aa,0 1px 1px #fff7}
+.base::after{content:"";position:absolute;inset:27%;background:#a97a22;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cg transform='rotate(0)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(240)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(300)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cg transform='rotate(0)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(240)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3Cg transform='rotate(300)'%3E%3Cpath d='M0 0V-10M0 -5.8L-2.8 -8.4M0 -5.8L2.8 -8.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 1px 0 #fff8)}
+.pback{--f:80px;display:none;border-radius:0;clip-path:inset(0 0 0 var(--f))}
+.disc{position:absolute;inset:0;background:
+  linear-gradient(90deg,#0000 var(--f),#0000004d var(--f),#0000 calc(var(--f) + 38%)),
+  linear-gradient(135deg,#f4e6bd,#dcc78e)}
+.frame.fall{animation:fall .95s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes fall{
+  0%{transform:rotate(-30deg) translate(0,0);opacity:1}
+  100%{transform:rotate(-95deg) translate(-26px,230px);opacity:0}}
+/* 열리는 순서: 스티커 떼기 → 뚜껑 열기 → 초대장 올라오기 */
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.rise .letter{transform:translateY(-82%)}
+.env.rise{margin-top:calc(var(--h)*.65)}
+
+/* ---------- 안내 내용 ---------- */
+.content{display:none}
+.opened .content{display:block;animation:fade .8s both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+.wrap{max-width:680px;margin:0 auto;padding:3rem max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:2.4rem}
+section{min-width:0}
+h2{font-family:var(--serif);font-weight:700;font-size:1.6rem;margin:0 0 .2rem;color:var(--paper);text-wrap:balance}
+.lead{margin:0 0 1rem;color:#fbf4e1b3}
+/* 전체 일정을 한 줄로 표시한다. */
+.slots{display:flex;flex-direction:column;gap:.45rem;border-left:2px solid #fbf4e144;padding-left:.55rem;margin-left:.35rem}
+.slot{position:relative;color:var(--ink);background:var(--paper);border-radius:.7rem;padding:.7rem .85rem;box-shadow:0 2px 0 #0004}
+.slot::before{content:"";position:absolute;left:calc(-.55rem - 7px);top:.9rem;width:10px;height:10px;border-radius:50%;background:var(--forest);border:2px solid #fbf4e1aa}
+.slot .t{display:block;font-size:.74rem;font-weight:700;color:var(--red-d);letter-spacing:.01em}
+.slot .n{display:block;margin:0;font-size:.95rem;font-weight:500;line-height:1.3;margin-top:.12rem;word-break:keep-all}
+.slot.party{background:var(--red);color:#fff}
+.slot.party .t{color:#ffe7a8}
+.slot[aria-current="time"]::before{background:#ffe7a8;border-color:#ffe7a8;box-shadow:0 0 0 3px #ffc96645,0 0 12px #ffd56e}
+.slot-body{font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.slot-body p{margin:.3rem 0 0}
+.slot-body dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .55rem;margin:.35rem 0 0}
+.slot-body dt,.slot-body .todo{color:var(--mute)}
+.slot-body dd{margin:0}
+.slot-body ul{list-style:none;margin:.4rem 0 0;padding:0}
+.slot-body li+li{margin-top:.25rem}
+.slot-body li b{margin-right:.4em}
+.slot-body .maps{margin-top:.55rem}
+.maps{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.mapbtn{flex:1 1 8rem;display:flex;align-items:center;justify-content:center;min-height:2.9rem;border-radius:.8rem;text-decoration:none;font-weight:700;font-size:.95rem;color:#fff}
+.mapbtn.naver{background:#03a94d}
+.mapbtn.k{background:#f7d51d;color:#2b2200}
+.mapbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (min-width:640px){
+  .slot .n{font-size:1.05rem}
+  .slot .t{font-size:.8rem}
+}
+.check-heading{margin:.8rem 0 .4rem;color:var(--paper);font-size:.95rem;font-weight:500}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}
+.check label{display:flex;gap:.6rem;align-items:center;background:var(--paper);color:var(--ink);border-radius:.7rem;padding:.6rem .9rem;cursor:pointer;min-height:2.75rem}
+.check input{width:1.2rem;height:1.2rem;accent-color:var(--red);flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--mute)}
+.check input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (min-width:480px){
+  .check{grid-auto-rows:1fr}
+  .check label{height:100%}
+}
+.note{border:1.5px dashed #fbf4e155;border-radius:.9rem;padding:.7rem 1rem;font-size:.92rem;color:#fbf4e1cc}
+footer{margin-top:3rem;padding:2.2rem 1rem calc(2.2rem + env(safe-area-inset-bottom));text-align:center}
+footer .fd{font-family:var(--serif);font-size:1.35rem;margin:.2rem 0}
+footer p{margin:.2rem 0;color:#fbf4e1b3}
+
+@media (prefers-reduced-motion:reduce){
+  .lights i,.seal::before,.more a{animation:none}
+  .env .letter,.env .flap,.env{transition:none}
+}
+.credit{position:fixed;bottom:14px;right:18px;font-size:11px;font-weight:500;color:var(--text-quaternary,#fbf4e1aa);pointer-events:none;z-index:100}
+@media print{.credit{display:none}}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="stage" id="stage">
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <div class="top"><div class="script">Happy Winter Break</div></div>
+
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="letter">
+      <div class="kick">초 대 장</div>
+      <h1>1학년부 해단식<small>in 거제</small></h1>
+      <div class="rule"></div>
+      <p class="when">12월 16일(수) - 17일(목) · 1박 2일</p>
+      <p>거제 벨버디어</p>
+      <p class="tag">한 해 수고하셨어요. 이제 놀아요.</p>
+    </div>
+    <div class="pocket" aria-hidden="true"><i class="l"></i><i class="r"></i><i class="b"></i></div>
+    <div class="flap"></div>
+    <button class="seal" id="seal" type="button" aria-label="스티커 떼어서 봉투 열기"><span class="frame" id="frame"><span class="base" id="base"></span><span class="pback" id="back"><span class="disc"></span></span></span></button>
+  </div>
+
+  <div class="bottom">
+    <div class="hint">밀랍을 눌러 떼어 보세요</div>
+    <div class="more"><a href="#content">일정 보기 ↓</a></div>
+  </div>
+</div>
+
+<div class="content" id="content">
+<main class="wrap">
+
+<section>
+  <h2>전체 일정표</h2>
+  <div class="slots" id="schedule"></div>
+</section>
+
+<section>
+  <h2>챙겨 오세요</h2>
+  <p class="lead">누르면 줄이 그어져요. 이 표시는 지금 쓰는 기기에서만 보여요.</p>
+  <div id="checks">
+    <h3 class="check-heading">개인 준비물</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="c8"><span>세면도구, 여벌 옷</span></label></li>
+      <li><label><input type="checkbox" id="c9"><span>따뜻한 겉옷과 걷기 편한 신발</span></label></li>
+      <li><label><input type="checkbox" id="c10"><span>휴대폰 충전기, 평소 먹는 약</span></label></li>
+      <li><label><input type="checkbox" id="c7"><span>수영복 (혹시 수영하실 분만)</span></label></li>
+    </ul>
+    <h3 class="check-heading">선물 교환식</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="c4"><span>포장한 쓸데없는 선물 1개</span></label></li>
+    </ul>
+    <h3 class="check-heading">마음가짐</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="c11"><span>웃을 준비, 체력, 열정</span></label></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="fd">한 해 정말 고생 많으셨어요</p>
+  <p>12월 16일에 학교에서 만나요.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var env=document.getElementById('env'), seal=document.getElementById('seal'), body=document.body;
+  var started=false;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash==='#open';
+
+  // 전나무 불빛
+  var lights=document.getElementById('lights'), i, s;
+  for(i=0;i<46;i++){
+    s=document.createElement('i');
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*100)+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    s.style.animationDuration=(2+Math.random()*2.5)+'s';
+    lights.appendChild(s);
+  }
+
+  var frame=document.getElementById('frame'), base=document.getElementById('base'), back=document.getElementById('back');
+  var S=seal.offsetWidth||80, MAX=S*0.98, t=0, anim=0;
+  var ang=-30*Math.PI/180, dirX=-Math.cos(ang), dirY=-Math.sin(ang);   // 스티커가 떼어지는 방향(화면 기준)
+
+  function setT(v){
+    t=Math.max(0,Math.min(MAX,v));
+    var f=S-t;
+    base.style.clipPath=t>0?'inset(0 '+t+'px 0 0)':'none';
+    back.style.display=t>1?'flex':'none';
+    back.style.setProperty('--f',f+'px');
+    back.style.transformOrigin=f+'px 50%';
+    back.style.transform='scaleX(-1)';
+  }
+  function tween(to,ms,done){
+    cancelAnimationFrame(anim);
+    var from=t, t0=performance.now();
+    (function step(now){
+      var k=Math.min(1,(now-t0)/ms), e=to>from?k*k*(3-2*k):1-Math.pow(1-k,3);
+      setT(from+(to-from)*e);
+      if(k<1) anim=requestAnimationFrame(step); else if(done) done();
+    })(t0);
+  }
+  function openEnvelope(){
+    seal.classList.add('used');
+    frame.classList.add('fall');                                      // 1. 떨어진 스티커가 아래로 떨어진다
+    setTimeout(function(){ env.classList.add('open'); },300);         // 2. 뚜껑 열기
+    setTimeout(function(){ env.classList.add('rise'); },950);         // 3. 초대장 올라오기
+    setTimeout(function(){ body.classList.add('opened'); },2050);     // 4. 안내 내용 열기
+  }
+  function finish(){ if(started) return; started=true; tween(MAX,still?0:520,openEnvelope); }
+
+  if(still){
+    started=true; seal.style.display='none';
+    env.classList.add('open','rise'); body.classList.add('opened');
+  }else{
+    var drag=null;
+    seal.addEventListener('pointerdown',function(e){
+      if(started) return;
+      cancelAnimationFrame(anim);
+      drag={x:e.clientX,y:e.clientY,from:t,moved:false};
+      seal.classList.add('used');
+      try{seal.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    seal.addEventListener('pointermove',function(e){
+      if(!drag||started) return;
+      var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+      if(Math.abs(dx)+Math.abs(dy)>6) drag.moved=true;
+      setT(drag.from+(dx*dirX+dy*dirY)*1.15);
+      if(t>=MAX*0.97) { drag=null; finish(); }
+    });
+    function release(){
+      if(!drag||started) return;
+      var d=drag; drag=null;
+      if(!d.moved || t>S*0.5) finish();                // 그냥 누르거나 반 이상 떼었으면 마저 떼어 준다
+      else tween(0,260);                                // 덜 떼었으면 도로 붙는다
+    }
+    seal.addEventListener('pointerup',release);
+    seal.addEventListener('pointercancel',release);
+    seal.addEventListener('keydown',function(e){
+      if((e.key==='Enter'||e.key===' ')&&!started){ e.preventDefault(); seal.classList.add('used'); finish(); }
+    });
+  }
+
+  // 챙겨 오세요 체크 표시 (이 기기에만 저장)
+  var key='haedan-checks-v2', boxes=document.querySelectorAll('#checks input'), saved={};
+  try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  boxes.forEach(function(b){
+    if(saved[b.id]) b.checked=true;
+    b.addEventListener('change',function(){
+      saved[b.id]=b.checked;
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+    });
+  });
+})();
+</script>
+<script>
+/* ===== 일정 내용: 여기만 고치면 일정표와 설명이 같이 바뀐다 =====
+   start: 한국 시각 기준으로 표시점을 켜는 날짜와 시각
+   info: [이름, 값] 줄들 (값이 «추후 안내»면 흐리게 보인다) / list: [제목, 설명] 카드들 / maps: 지도로 열 장소 이름들 */
+var ITEMS=[
+ {start:'16T09:00',time:'오전',title:'방학식',text:'방학식을 마치고 쿠우쿠우로 이동해요.'},
+ {start:'16T12:00',time:'12:00-13:00',title:'방학식 전체 식사',text:'방학식을 마치고 함께 점심을 먹어요.',info:[['장소','쿠우쿠우 부산명지점']],maps:['쿠우쿠우 부산명지점']},
+ {start:'16T13:00',time:'13:00-14:00경',title:'트레이더스 장보기',text:'점심을 먹고 트레이더스 명지점에서 장을 봐요.',maps:['트레이더스 홀세일 클럽 명지점']},
+ {start:'16T14:00',time:'14:00경',title:'거제 출발, 매미성·카페',text:'트레이더스에서 출발해 14:40쯤 매미성에 도착해요. 매미성을 구경한 뒤 매미캐슬까지 걸어가 잠깐 커피를 마셔요.',maps:['매미성']},
+ {start:'16T16:00',time:'16:00경',title:'숙소 입실, 쉬는 시간',text:'거제 벨버디어에 짐을 풀고 저녁 전까지 쉬어요.',maps:['거제 벨버디어']},
+ {start:'16T17:30',time:'17:30-18:00경 출발',title:'저녁 식사, 산책',text:'저녁을 먹고 벨버디어 근처를 잠깐 산책한 뒤 숙소로 돌아와요.',info:[['식당','추후 안내']]},
+ {start:'16T19:00',time:'저녁 식사와 산책 후',title:'스위트룸 레크리에이션',text:'스위트룸에 모여 같이 놀아요.',
+  list:[['단체 티셔츠','단체 티셔츠를 나눠요.'],['쓸데없는 선물 교환식','선물을 뽑으면 준비한 분이 한마디 소개하고, 뽑은 분이 열어 봐요.'],['보드게임','다 같이 게임을 즐겨요.']]},
+ {start:'16T21:00',time:'21:00경',title:'야식과 한잔',text:'야식을 시켜 함께 먹고 한잔해요.'},
+ {start:'17T00:00',time:'24:00',title:'자정 생일 파티',party:true,text:'밤 12시, 생일 축하 파티를 열어요. 다 같이 모여요.'},
+ {start:'17T00:30',time:'그 이후',title:'몸이 이끄는 대로…',text:'다음 날은 퇴실 후 귀가 · 시간은 미정'}
+];
+
+(function(){
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function mapLinks(q){
+    var box=el('div','maps');
+    var n=el('a','mapbtn naver','네이버지도'); n.href='https://map.naver.com/p/search/'+encodeURIComponent(q);
+    var k=el('a','mapbtn k','카카오맵');   k.href='https://map.kakao.com/link/search/'+encodeURIComponent(q);
+    [n,k].forEach(function(a){a.target='_blank';a.rel='noopener';box.appendChild(a)});
+    return box;
+  }
+
+  // 일정표
+  var schedule=document.getElementById('schedule');
+  ITEMS.forEach(function(it){
+    var card=el('article','slot'+(it.party?' party':''));
+    card.appendChild(el('span','t',it.time));
+    card.appendChild(el('h3','n',it.title));
+    var details=el('div','slot-body');
+    if(it.text) details.appendChild(el('p',null,it.text));
+    if(it.list){ var ul=el('ul'); it.list.forEach(function(x){var li=el('li'); li.appendChild(el('b',null,x[0])); li.appendChild(el('span',null,x[1])); ul.appendChild(li)}); details.appendChild(ul); }
+    if(it.info){ var dl=el('dl'); it.info.forEach(function(x){dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',x[1]==='추후 안내'?'todo':null,x[1]))}); details.appendChild(dl); }
+    if(it.maps) it.maps.forEach(function(q){details.appendChild(mapLinks(q))});
+    card.appendChild(details);
+    schedule.appendChild(card);
+  });
+
+  var startTimes=ITEMS.map(function(it){return Date.parse('2026-12-'+it.start+'+09:00')});
+  var endTime=Date.parse('2026-12-18T00:00+09:00');
+  function updateCurrentSchedule(){
+    var now=Date.now();
+    for(var i=0;i<startTimes.length;i++){
+      var nextStart=i+1<startTimes.length?startTimes[i+1]:endTime;
+      var card=schedule.children[i];
+      if(now>=startTimes[i] && now<nextStart) card.setAttribute('aria-current','time');
+      else card.removeAttribute('aria-current');
+    }
+  }
+  updateCurrentSchedule();
+  setInterval(updateCurrentSchedule,15000);
+  document.addEventListener('visibilitychange',updateCurrentSchedule);
+
+})();
+</script>
+  <div class="credit">made by hzuani</div>
+</body>
+</html>
