@@ -1,4 +1,4 @@
-<!-- 1학년부 해단식 초대장 · made by hzuani (github.com/hzuani) -->
+﻿<!-- 1학년부 해단식 초대장 · made by hzuani (github.com/hzuani) -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -7,14 +7,14 @@
 <title>해단식 초대장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hi+Melody&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* 봉투가 닫혀 있다가 스티커를 누르면 떼어지고, 뚜껑이 열리며 초대장이 올라온다. 그 아래로 안내 내용이 이어진다.
    색: 전나무 숲 초록 바탕 / 붉은 봉투 / 크림색 종이 / 금색 스티커. 한 가지 분위기로 고정한 디자인이라 어두운 바탕만 쓴다. */
 :root{
   --forest:#0c2a1b; --forest2:#143d28; --red:#c4202a; --red-d:#9c1620; --red-l:#d93a42;
   --cream:#f6ecd2; --paper:#fbf4e1; --ink:#1d3a2a; --mute:#5c6a5f; --gold:#c8962e; --line:#1d3a2a26;
-  --serif:"Hi Melody","Noto Sans KR","Malgun Gothic",sans-serif; --sans:"Noto Sans KR","Malgun Gothic",sans-serif; --script:"Great Vibes","Noto Serif KR",cursive;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; --script:"Great Vibes",cursive;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -37,18 +37,18 @@ body:not(.opened){overflow:hidden;height:100svh}
 .top,.bottom{position:relative;text-align:center;z-index:1}
 .top .script{font-family:var(--script);font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.1;color:var(--paper)}
 .bottom{min-height:3.2rem}
-.hint{font-family:var(--serif);font-size:1rem;color:#fbf4e1cc;letter-spacing:.04em;transition:opacity .4s}
+.hint{font-size:1rem;color:#fbf4e1cc;letter-spacing:.04em;transition:opacity .4s}
 .opened .hint,.rise ~ .hint{opacity:0}
 .more{position:absolute;left:0;right:0;opacity:0;pointer-events:none;transition:opacity .6s .2s;text-align:center}
 .opened .more{opacity:1;pointer-events:auto}
-.more a{display:inline-block;color:var(--paper);text-decoration:none;font-family:var(--serif);border-bottom:1px solid #fbf4e188;padding:.5rem .25rem;animation:bob 1.8s ease-in-out infinite}
+.more a{display:inline-block;color:var(--paper);text-decoration:none;border-bottom:1px solid #fbf4e188;padding:.5rem .25rem;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 
 .env{--w:min(84vw,380px);--h:calc(var(--w)*.68);position:relative;width:var(--w);height:var(--h);perspective:1100px;z-index:1;
   filter:drop-shadow(0 18px 22px #0009);margin-top:calc(var(--h)*.35);transition:margin .9s ease}
 .env .back{position:absolute;inset:0;background:var(--red-d);border-radius:6px}
 .env .letter{position:absolute;left:5%;right:5%;top:4%;height:calc(var(--h)*.92);z-index:2;background:var(--paper);color:var(--ink);border-radius:4px;
-  padding:clamp(.7rem,3vw,1rem) 1rem 0;text-align:center;font-family:var(--serif);box-shadow:0 2px 0 #0002;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+  padding:clamp(.7rem,3vw,1rem) 1rem 0;text-align:center;box-shadow:0 2px 0 #0002;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
 .letter .kick{font-size:.85rem;letter-spacing:.3em;color:var(--red-d)}
 .letter h1{margin:.2rem 0 .3rem;font-size:clamp(1.6rem,7.2vw,2.1rem);line-height:1.15;color:var(--forest2);font-weight:700;text-wrap:balance}
 .letter h1 small{display:block;font-size:.66em;margin-top:.2rem;color:var(--red-d)}
@@ -104,7 +104,7 @@ body:not(.opened){overflow:hidden;height:100svh}
 @keyframes fade{from{opacity:0;transform:translateY(16px)}}
 .wrap{max-width:680px;margin:0 auto;padding:3rem max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:2.4rem}
 section{min-width:0}
-h2{font-family:var(--serif);font-weight:700;font-size:1.6rem;margin:0 0 .2rem;color:var(--paper);text-wrap:balance}
+h2{font-weight:700;font-size:1.6rem;margin:0 0 .2rem;color:var(--paper);text-wrap:balance}
 .lead{margin:0 0 1rem;color:#fbf4e1b3}
 /* 전체 일정을 한 줄로 표시한다. */
 .slots{display:flex;flex-direction:column;gap:.45rem;border-left:2px solid #fbf4e144;padding-left:.55rem;margin-left:.35rem}
@@ -120,9 +120,6 @@ h2{font-family:var(--serif);font-weight:700;font-size:1.6rem;margin:0 0 .2rem;co
 .slot-body dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .55rem;margin:.35rem 0 0}
 .slot-body dt,.slot-body .todo{color:var(--mute)}
 .slot-body dd{margin:0}
-.slot-body ul{list-style:none;margin:.4rem 0 0;padding:0}
-.slot-body li+li{margin-top:.25rem}
-.slot-body li b{margin-right:.4em}
 .slot-body .maps{margin-top:.55rem}
 .maps{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
 .mapbtn{flex:1 1 8rem;display:flex;align-items:center;justify-content:center;min-height:2.9rem;border-radius:.8rem;text-decoration:none;font-weight:700;font-size:.95rem;color:#fff}
@@ -145,7 +142,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:1.6rem;margin:0 0 .2rem;co
 }
 .note{border:1.5px dashed #fbf4e155;border-radius:.9rem;padding:.7rem 1rem;font-size:.92rem;color:#fbf4e1cc}
 footer{margin-top:3rem;padding:2.2rem 1rem calc(2.2rem + env(safe-area-inset-bottom));text-align:center}
-footer .fd{font-family:var(--serif);font-size:1.35rem;margin:.2rem 0}
+footer .fd{font-size:1.35rem;margin:.2rem 0}
 footer p{margin:.2rem 0;color:#fbf4e1b3}
 
 @media (prefers-reduced-motion:reduce){
@@ -319,18 +316,17 @@ footer p{margin:.2rem 0;color:#fbf4e1b3}
 <script>
 /* ===== 일정 내용: 여기만 고치면 일정표와 설명이 같이 바뀐다 =====
    start: 한국 시각 기준으로 표시점을 켜는 날짜와 시각
-   info: [이름, 값] 줄들 (값이 «추후 안내»면 흐리게 보인다) / list: [제목, 설명] 카드들 / maps: 지도로 열 장소 이름들 */
+   text: 필수 안내 한 줄 / info: [이름, 값] 줄들 / maps: 지도로 열 장소 이름들 */
 var ITEMS=[
- {start:'16T09:00',time:'오전',title:'방학식',text:'방학식을 마치고 쿠우쿠우로 이동해요.'},
- {start:'16T12:00',time:'12:00-13:00',title:'방학식 전체 식사',text:'방학식을 마치고 함께 점심을 먹어요.',info:[['장소','쿠우쿠우 부산명지점']],maps:['쿠우쿠우 부산명지점']},
- {start:'16T13:00',time:'13:00-14:00경',title:'트레이더스 장보기',text:'점심을 먹고 트레이더스 명지점에서 장을 봐요.',maps:['트레이더스 홀세일 클럽 명지점']},
- {start:'16T14:00',time:'14:00경',title:'거제 출발, 매미성·카페',text:'트레이더스에서 출발해 14:40쯤 매미성에 도착해요. 매미성을 구경한 뒤 매미캐슬까지 걸어가 잠깐 커피를 마셔요.',maps:['매미성']},
- {start:'16T16:00',time:'16:00경',title:'숙소 입실, 쉬는 시간',text:'거제 벨버디어에 짐을 풀고 저녁 전까지 쉬어요.',maps:['거제 벨버디어']},
- {start:'16T17:30',time:'17:30-18:00경 출발',title:'저녁 식사, 산책',text:'저녁을 먹고 벨버디어 근처를 잠깐 산책한 뒤 숙소로 돌아와요.',info:[['식당','추후 안내']]},
- {start:'16T19:00',time:'저녁 식사와 산책 후',title:'스위트룸 레크리에이션',text:'스위트룸에 모여 같이 놀아요.',
-  list:[['단체 티셔츠','단체 티셔츠를 나눠요.'],['쓸데없는 선물 교환식','선물을 뽑으면 준비한 분이 한마디 소개하고, 뽑은 분이 열어 봐요.'],['보드게임','다 같이 게임을 즐겨요.']]},
- {start:'16T21:00',time:'21:00경',title:'야식과 한잔',text:'야식을 시켜 함께 먹고 한잔해요.'},
- {start:'17T00:00',time:'24:00',title:'자정 생일 파티',party:true,text:'밤 12시, 생일 축하 파티를 열어요. 다 같이 모여요.'},
+ {start:'16T09:00',time:'오전',title:'방학식'},
+ {start:'16T12:00',time:'12:00-13:00',title:'방학식 전체 식사',info:[['장소','쿠우쿠우 부산명지점']],maps:['쿠우쿠우 부산명지점']},
+ {start:'16T13:00',time:'13:00-14:00경',title:'트레이더스 명지점 장보기',maps:['트레이더스 홀세일 클럽 명지점']},
+ {start:'16T14:00',time:'14:00경',title:'거제 출발 · 매미성·매미캐슬',text:'14:40경 매미성 도착',maps:['매미성']},
+ {start:'16T16:00',time:'16:00경',title:'거제 벨버디어 입실·휴식',maps:['거제 벨버디어']},
+ {start:'16T17:30',time:'17:30-18:00경 출발',title:'저녁 식사, 산책',info:[['식당','추후 안내']]},
+ {start:'16T19:00',time:'저녁 식사와 산책 후',title:'레크레이션',text:'단체 티셔츠 배부 · 쓸데없는 선물 교환 · 보드게임'},
+ {start:'16T21:00',time:'21:00경',title:'야식과 한 잔'},
+ {start:'17T00:00',time:'24:00',title:'자정 생일 파티',party:true},
  {start:'17T00:30',time:'그 이후',title:'몸이 이끄는 대로…',text:'다음 날은 퇴실 후 귀가 · 시간은 미정'}
 ];
 
@@ -352,10 +348,9 @@ var ITEMS=[
     card.appendChild(el('h3','n',it.title));
     var details=el('div','slot-body');
     if(it.text) details.appendChild(el('p',null,it.text));
-    if(it.list){ var ul=el('ul'); it.list.forEach(function(x){var li=el('li'); li.appendChild(el('b',null,x[0])); li.appendChild(el('span',null,x[1])); ul.appendChild(li)}); details.appendChild(ul); }
     if(it.info){ var dl=el('dl'); it.info.forEach(function(x){dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',x[1]==='추후 안내'?'todo':null,x[1]))}); details.appendChild(dl); }
     if(it.maps) it.maps.forEach(function(q){details.appendChild(mapLinks(q))});
-    card.appendChild(details);
+    if(details.children.length) card.appendChild(details);
     schedule.appendChild(card);
   });
 
